@@ -73,6 +73,7 @@ tests/
   IntegraLog.Dominio.Tests/       Reglas puras. Sin base de datos.
   IntegraLog.Aplicacion.Tests/    Casos de uso contra dobles de prueba.
   IntegraLog.Integracion.Tests/   PostgreSQL real vía Testcontainers.
+  IntegraLog.Convenciones.Tests/  Nombres prohibidos y deriva entre la especificación y los tests.
 ```
 
 ### Dirección de las dependencias

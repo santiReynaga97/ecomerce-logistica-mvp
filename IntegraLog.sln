@@ -25,6 +25,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IntegraLog.Dominio.Tests", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IntegraLog.Integracion.Tests", "tests\IntegraLog.Integracion.Tests\IntegraLog.Integracion.Tests.csproj", "{D385A92D-3714-483B-B0D0-36EE851CC8C0}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IntegraLog.Convenciones.Tests", "tests\IntegraLog.Convenciones.Tests\IntegraLog.Convenciones.Tests.csproj", "{38291079-2B95-4EDF-A3F7-69E75C4CC4C5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -70,6 +72,10 @@ Global
 		{D385A92D-3714-483B-B0D0-36EE851CC8C0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D385A92D-3714-483B-B0D0-36EE851CC8C0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D385A92D-3714-483B-B0D0-36EE851CC8C0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{38291079-2B95-4EDF-A3F7-69E75C4CC4C5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{38291079-2B95-4EDF-A3F7-69E75C4CC4C5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{38291079-2B95-4EDF-A3F7-69E75C4CC4C5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{38291079-2B95-4EDF-A3F7-69E75C4CC4C5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{98A0EDAB-E586-4CD8-A856-DBB69447AEBA} = {CBDFBDA8-1424-4FFD-82BF-BF225396D57C}
@@ -81,5 +87,6 @@ Global
 		{86D3833F-4612-4682-9101-17297446B44B} = {A8C6C450-DFB9-4407-85A7-652ECD3AC5E9}
 		{17746145-4890-4CF7-B2B5-5C119099BE62} = {A8C6C450-DFB9-4407-85A7-652ECD3AC5E9}
 		{D385A92D-3714-483B-B0D0-36EE851CC8C0} = {A8C6C450-DFB9-4407-85A7-652ECD3AC5E9}
+		{38291079-2B95-4EDF-A3F7-69E75C4CC4C5} = {A8C6C450-DFB9-4407-85A7-652ECD3AC5E9}
 	EndGlobalSection
 EndGlobal

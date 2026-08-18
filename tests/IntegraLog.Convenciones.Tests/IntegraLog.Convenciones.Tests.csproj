@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup Label="Capas que se inspeccionan por sus nombres">
+    <ProjectReference Include="..\..\src\IntegraLog.Dominio\IntegraLog.Dominio.csproj" />
+    <ProjectReference Include="..\..\src\IntegraLog.Aplicacion\IntegraLog.Aplicacion.csproj" />
+    <ProjectReference Include="..\..\src\IntegraLog.Tiendanube\IntegraLog.Tiendanube.csproj" />
+    <ProjectReference Include="..\..\src\IntegraLog.Persistencia\IntegraLog.Persistencia.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Suites que se inspeccionan por los criterios que declaran">
+    <ProjectReference Include="..\IntegraLog.Dominio.Tests\IntegraLog.Dominio.Tests.csproj" />
+    <ProjectReference Include="..\IntegraLog.Aplicacion.Tests\IntegraLog.Aplicacion.Tests.csproj" />
+    <ProjectReference Include="..\IntegraLog.Integracion.Tests\IntegraLog.Integracion.Tests.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="FluentAssertions" />
+  </ItemGroup>
+
+</Project>
