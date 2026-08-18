@@ -1,0 +1,82 @@
+:root {
+  --tinta: #1a1a1a;
+  --tinta-suave: #5c5c5c;
+  --fondo: #fbfbfa;
+  --borde: #e3e1dc;
+  --sano: #2e7d32;
+  --caido: #c62828;
+  --consultando: #b0aca4;
+
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tinta: #ededec;
+    --tinta-suave: #a3a09a;
+    --fondo: #191817;
+    --borde: #33312e;
+    --sano: #66bb6a;
+    --caido: #ef5350;
+    --consultando: #57534e;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+}
+
+.tablero {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.bajada {
+  margin: 0.25rem 0 2.5rem;
+  color: var(--tinta-suave);
+}
+
+.salud {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.5rem;
+}
+
+.salud p {
+  margin: 0;
+}
+
+.semaforo {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--consultando);
+}
+
+.semaforo.sano {
+  background: var(--sano);
+}
+
+.semaforo.caido {
+  background: var(--caido);
+}
+
+footer {
+  margin-top: 2.5rem;
+  color: var(--tinta-suave);
+  font-size: 0.875rem;
+}
