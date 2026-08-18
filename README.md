@@ -122,30 +122,38 @@ decisión sin condición de revisión es una opinión disfrazada.
 ## Estado de avance
 
 - [x] Especificación funcional y técnica
-- [ ] V1 · Un pedido llega y se ve
+- [ ] V1 · Un pedido llega y se ve — *en curso: esqueleto y sonda de salud listos*
 - [ ] V2 · Los datos malos se detectan
 - [ ] V3 · No se pierde nada
 - [ ] V4 · El sistema avisa
 - [ ] V5 · El tablero se usa todos los días
 - [ ] V6 · Demo pública e instalación en dos comandos
 
-Detalle de cada corte en el [plan de entrega](docs/08-plan-de-entrega.md).
+El detalle fino —qué caso de uso está hecho, qué falta y qué está bloqueado por afuera— vive en
+[ESTADO.md](ESTADO.md), que es el único documento que cambia en cada entrega. El plan de los seis
+cortes está en [08 · Plan de entrega](docs/08-plan-de-entrega.md).
 
 ---
 
 ## Cómo correrlo localmente
 
-Requiere Docker y .NET 8 — la versión exacta la fija `global.json`, así que no depende de lo que
-tengas instalado por defecto.
+Requiere Docker, .NET 8 y Node 22.12 o superior. La versión de .NET la fija `global.json` y la de
+Node está declarada en `package.json` y `.nvmrc`, así que ninguna de las dos depende de lo que tengas
+instalado por defecto.
 
 ```bash
 docker compose up -d                       # PostgreSQL en localhost:5432
-dotnet test IntegraLog.sln                 # incluye las pruebas de arquitectura
+dotnet test IntegraLog.sln                 # arquitectura, convenciones y casos de uso
 dotnet run --project src/IntegraLog.Api    # http://localhost:5080
+
+cd src/integralog.web && npm install && npm run dev   # http://localhost:5173
 ```
 
-`GET /api/salud` devuelve `200` si la base responde y `503` si no. Es la comprobación más barata de
-que el esqueleto quedó bien enchufado de punta a punta.
+Si el puerto 5432 ya está ocupado por otro PostgreSQL, se mueve con `PUERTO_POSTGRES` en un archivo
+`.env`, sin tocar el repositorio.
+
+`GET /api/salud` devuelve `200` si la base responde y `503` si no, y el tablero lo muestra con un
+semáforo. Es la comprobación más barata de que todo quedó bien enchufado de punta a punta.
 
 ---
 

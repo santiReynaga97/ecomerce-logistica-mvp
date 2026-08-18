@@ -322,6 +322,68 @@ Una regla de arquitectura que depende de que alguien la recuerde en la revisión
 
 ---
 
+## Regla 10 · La historia se lee como el proyecto
+
+Un repositorio que se muestra a un cliente se revisa por el `git log` antes que por el código. La
+historia tiene que contar qué se decidió y por qué, no en qué orden se guardaron los archivos.
+
+### Un commit, una rebanada
+
+Un commit deja el árbol compilando y las pruebas en verde. Si no se puede revisar solo, no es un
+commit: es un guardado. Nada de `wip`, `arreglos varios` ni `cambios`.
+
+### Forma del mensaje
+
+```
+Verificar las convenciones con pruebas en vez de con disciplina
+
+El checklist de revisión pedía que nadie usara las palabras prohibidas y que
+cada criterio de aceptación tuviera su test. Las dos cosas dependían de que
+alguien se acordara, así que se convirtieron en pruebas.
+
+Corte: V1.a
+Caso-de-uso: —
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+```
+
+- **Título:** español, imperativo, hasta 72 caracteres, sin punto final.
+- **Cuerpo:** el *por qué*. El *qué* ya está en el diff.
+- **Remolques** (*trailers*) `Corte:` y `Caso-de-uso:`, que hacen la historia consultable:
+
+```bash
+git log --grep "CU-02"        # todo lo que tocó el webhook
+git log --grep "Corte: V1"    # el corte completo
+```
+
+### Ramas y integración
+
+Ramas cortas, una por rebanada, nombradas `tipo/descripcion-en-kebab`: `feat/`, `fix/`, `docs/`,
+`chore/`.
+
+`main` se mantiene **lineal**. Al integrar: avance directo (*fast-forward*) si la rama trae un commit
+bien escrito, o aplastado (*squash*) si trae arreglos intermedios. Sin commits de merge por rebanada:
+son ruido que tapa la secuencia de decisiones.
+
+### Etiquetas
+
+Al cerrar cada corte se etiqueta. Así `git tag` responde "en qué punto estamos" sin abrir un archivo,
+y `git log v0.1.0..HEAD` muestra exactamente lo que vino después.
+
+| Corte | Etiqueta |
+|---|---|
+| V1 | `v0.1.0` |
+| V2 | `v0.2.0` |
+| V3 | `v0.3.0` |
+| V4 | `v0.4.0` |
+| V5 | `v0.5.0` |
+| V6 | `v1.0.0` |
+
+`v1.0.0` en V6 no es capricho: es el corte en el que el repositorio se puede mostrar e instalar, que
+es lo que lo vuelve una pieza terminada.
+
+---
+
 ## Checklist de revisión
 
 Antes de dar por terminado un cambio:
@@ -334,6 +396,7 @@ Antes de dar por terminado un cambio:
 - [ ] ¿Cada test se llama como su criterio de aceptación?
 - [ ] ¿Alguna regla de negocio quedó en un controller, un componente React o un repositorio?
 - [ ] ¿El diff se entiende sin que yo lo explique?
+- [ ] ¿Actualicé [ESTADO.md](../ESTADO.md) si esto movió un caso de uso o una rebanada?
 
 El último punto es el que más importa en este repositorio: es exactamente lo que va a hacer un
 cliente potencial al abrirlo.

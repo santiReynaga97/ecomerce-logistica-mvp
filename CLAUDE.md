@@ -6,6 +6,8 @@ Torre de control de despachos para tiendas de Tiendanube. .NET 8 + React/TypeScr
 
 La especificación está cerrada y **manda sobre la improvisación**. Leer en este orden:
 
+0. [ESTADO.md](ESTADO.md) — en qué punto está el proyecto y qué está bloqueado. Es lo único que cambia
+   seguido.
 1. [docs/02-lenguaje-del-dominio.md](docs/02-lenguaje-del-dominio.md) — obligatorio siempre.
 2. [docs/03-especificacion-funcional.md](docs/03-especificacion-funcional.md) — el caso de uso que se
    está implementando.
@@ -56,6 +58,10 @@ Verificadas contra la documentación oficial de Tiendanube. Están en
 4. Verificar el checklist de revisión de
    [docs/07-convenciones-de-codigo.md](docs/07-convenciones-de-codigo.md).
 5. Si aparece un término nuevo del dominio, **agregarlo al glosario** en el mismo cambio.
+6. Actualizar [ESTADO.md](ESTADO.md) si el cambio movió una rebanada o un caso de uso.
+7. Escribir el commit según la regla 10 de
+   [docs/07-convenciones-de-codigo.md](docs/07-convenciones-de-codigo.md): título en español, cuerpo
+   con el *por qué* y remolques `Corte:` y `Caso-de-uso:`.
 
 ## Autorizaciones
 
