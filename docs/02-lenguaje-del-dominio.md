@@ -190,6 +190,7 @@ tocar el nombre.
 | `IRelojDelSistema` | Saber qué hora es. | `RelojDelSistema` / `RelojFijo` en pruebas |
 | `ILimitadorDeRitmo` | No superar el límite de llamadas que impone Tiendanube. | `LimitadorPorTienda` |
 | `IProtectorDeSecretos` | Cifrar y descifrar el token de acceso. | `ProtectorConDataProtection` |
+| `IEstadoDeLaBaseDeDatos` | Saber si la base responde, para la sonda de salud. | `EstadoDeLaBaseDeDatosEnPostgres` |
 
 `IRelojDelSistema` no es ceremonia: las reglas de vigilancia se definen en horas y días. Sin poder
 fijar la hora, probar `SinMovimientoHaceMasDeDosDias` requeriría esperar dos días.

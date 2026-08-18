@@ -133,6 +133,22 @@ Detalle de cada corte en el [plan de entrega](docs/08-plan-de-entrega.md).
 
 ---
 
+## Cómo correrlo localmente
+
+Requiere Docker y .NET 8 — la versión exacta la fija `global.json`, así que no depende de lo que
+tengas instalado por defecto.
+
+```bash
+docker compose up -d                       # PostgreSQL en localhost:5432
+dotnet test IntegraLog.sln                 # incluye las pruebas de arquitectura
+dotnet run --project src/IntegraLog.Api    # http://localhost:5080
+```
+
+`GET /api/salud` devuelve `200` si la base responde y `503` si no. Es la comprobación más barata de
+que el esqueleto quedó bien enchufado de punta a punta.
+
+---
+
 ## Trabajo a medida
 
 Este MVP resuelve el problema común a cualquier tienda con volumen. En la práctica cada operación tiene

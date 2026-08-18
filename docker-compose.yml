@@ -1,0 +1,24 @@
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: integralog-postgres
+    # Credenciales de desarrollo local. En cualquier otro ambiente vienen por variables de entorno.
+    environment:
+      POSTGRES_DB: integralog
+      POSTGRES_USER: integralog
+      POSTGRES_PASSWORD: integralog
+    # El puerto del host se puede mover con PUERTO_POSTGRES en un archivo .env,
+    # para convivir con otro PostgreSQL ya escuchando en 5432.
+    ports:
+      - "${PUERTO_POSTGRES:-5432}:5432"
+    volumes:
+      - postgres-datos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U integralog -d integralog"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-datos:
