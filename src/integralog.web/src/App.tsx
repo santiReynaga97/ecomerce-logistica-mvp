@@ -16,9 +16,9 @@ export default function App() {
         <p>{queEstaPasando(consulta)}</p>
       </section>
 
-      <footer>
-        <p>La lista de despachos llega en V1.c, cuando haya pedidos que mostrar.</p>
-      </footer>
+      <p className="pendiente">
+        La lista de despachos llega en V1.c, cuando haya pedidos que mostrar.
+      </p>
     </main>
   )
 }
@@ -35,6 +35,8 @@ function queEstaPasando(consulta: ConsultaDeSalud) {
       return 'Consultando el estado del sistema…'
     case 'inalcanzable':
       return 'No se pudo contactar a la API. ¿Está corriendo IntegraLog.Api?'
+    case 'ilegible':
+      return 'La API respondió algo que no coincide con el contrato de /api/salud.'
     case 'respondio':
       return consulta.salud.esta_sano
         ? 'El sistema responde y la base de datos está disponible.'

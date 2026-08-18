@@ -86,7 +86,7 @@ acá para que se vean.
 | Decisión | Por qué | Cuándo se revisa |
 |---|---|---|
 | `RelojDelSistema` vive junto a su puerto en `Aplicacion` | Es la única implementación sin dependencia externa. La alternativa era duplicarla en los dos anfitriones o crear un proyecto más. | Si aparece una segunda implementación de puerto sin infraestructura. |
-| El tablero no tiene pruebas automatizadas | Hoy es una sola pantalla que consulta `/api/salud`. Montar Vitest para eso es más andamiaje que valor. | En V1.c, cuando tenga que renderizar la lista de despachos con estados. |
+| El tablero no tiene pruebas automatizadas | Se asumió cuando era una pantalla sin lógica. **La señal ya se disparó**: al separar el transporte aparecieron una verificación de tipo en runtime y una cancelación, las dos probables sin navegador. | Decisión pendiente: montar Vitest o esperar a V1.c. |
 | La cobertura de criterios sólo se exige en los casos de uso ya cerrados | Exigirla sobre lo no implementado dejaría la suite en rojo permanente, y una suite siempre roja no la mira nadie. | Nunca: la lista crece sola a medida que se cierra cada caso de uso. |
 
 ---

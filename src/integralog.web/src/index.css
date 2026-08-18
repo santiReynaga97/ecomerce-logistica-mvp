@@ -75,7 +75,7 @@ h1 {
   background: var(--caido);
 }
 
-footer {
+.pendiente {
   margin-top: 2.5rem;
   color: var(--tinta-suave);
   font-size: 0.875rem;

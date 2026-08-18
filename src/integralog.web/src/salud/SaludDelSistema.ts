@@ -10,3 +10,13 @@ export type ConsultaDeSalud =
   | { situacion: 'consultando' }
   | { situacion: 'respondio'; salud: SaludDelSistema }
   | { situacion: 'inalcanzable' }
+  | { situacion: 'ilegible' }
+
+// Los tipos se borran al ejecutar: lo que llega por la red se verifica, no se afirma.
+export function esSaludDelSistema(cuerpo: unknown): cuerpo is SaludDelSistema {
+  return typeof cuerpo === 'object'
+    && cuerpo !== null
+    && 'base_de_datos_responde' in cuerpo && typeof cuerpo.base_de_datos_responde === 'boolean'
+    && 'consultada_el' in cuerpo && typeof cuerpo.consultada_el === 'string'
+    && 'esta_sano' in cuerpo && typeof cuerpo.esta_sano === 'boolean'
+}

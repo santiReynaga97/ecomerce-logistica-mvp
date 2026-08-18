@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import type { ConsultaDeSalud, SaludDelSistema } from './SaludDelSistema'
+import type { ConsultaDeSalud } from './SaludDelSistema'
+import { leerSaludDelSistema } from './leerSaludDelSistema'
 
 const cadaCuantoSeRefresca = 15_000
 
@@ -7,27 +8,25 @@ export function useSaludDelSistema(): ConsultaDeSalud {
   const [consulta, setConsulta] = useState<ConsultaDeSalud>({ situacion: 'consultando' })
 
   useEffect(() => {
-    let sigueMontado = true
+    let enCurso: AbortController | undefined
 
-    // /api/salud responde 503 cuando la base no contesta: es una respuesta esperada
-    // del contrato, no un error de red, y por eso no se mira response.ok.
     async function consultar() {
-      try {
-        const respuesta = await fetch('/api/salud')
-        const salud: SaludDelSistema = await respuesta.json()
+      // Se aborta la anterior antes de empezar: si la API tarda más que el refresco,
+      // una respuesta vieja no puede pisar a una nueva.
+      enCurso?.abort()
+      enCurso = new AbortController()
 
-        if (sigueMontado) setConsulta({ situacion: 'respondio', salud })
-      } catch {
-        if (sigueMontado) setConsulta({ situacion: 'inalcanzable' })
-      }
+      const resultado = await leerSaludDelSistema(enCurso.signal)
+
+      if (resultado) setConsulta(resultado)
     }
 
-    consultar()
-    const repeticion = setInterval(consultar, cadaCuantoSeRefresca)
+    void consultar()
+    const repeticion = setInterval(() => void consultar(), cadaCuantoSeRefresca)
 
     return () => {
-      sigueMontado = false
       clearInterval(repeticion)
+      enCurso?.abort()
     }
   }, [])
 
